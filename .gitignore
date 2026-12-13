@@ -1,0 +1,19 @@
+# OS and editor noise
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node (если появится)
+node_modules/
+
+# Локальные наборы, которые не публикуются
+data-*/
+*.log

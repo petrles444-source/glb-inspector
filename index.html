@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Паспорта GLB — инспектор ассетов</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="title">
+    <h1>Паспорта GLB</h1>
+    <span id="stamp" class="muted">данные не загружены</span>
+  </div>
+  <div id="cards" class="cards"></div>
+</header>
+
+<section class="controls">
+  <input id="query" type="search" placeholder="Фильтр по пути: club, Crate, Guard…" autocomplete="off">
+  <div class="chips" id="chips">
+    <button data-filter="big" type="button">больше 50 МБ</button>
+    <button data-filter="heavy" type="button">больше 500k треугольников</button>
+    <button data-filter="bigtexture" type="button">карта ≥ 2048</button>
+    <button data-filter="skinned" type="button">со скинами</button>
+    <button data-filter="animated" type="button">с клипами</button>
+    <button data-filter="broken" type="button">битые</button>
+  </div>
+  <span id="count" class="muted"></span>
+</section>
+
+<main>
+  <table id="table">
+    <thead>
+      <tr>
+        <th data-sort="name">Файл</th>
+        <th data-sort="size" class="num">МБ</th>
+        <th data-sort="triangles" class="num">Треугольники</th>
+        <th data-sort="meshes" class="num">Меши</th>
+        <th data-sort="materials" class="num">Мат.</th>
+        <th data-sort="images" class="num">Карты</th>
+        <th data-sort="maxTexture" class="num">Макс. карта</th>
+        <th data-sort="textureBytes" class="num">Карты, МБ</th>
+        <th data-sort="skins" class="num">Скины</th>
+        <th data-sort="clips" class="num">Клипы</th>
+        <th data-sort="height" class="num">Габариты, м</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p id="empty" class="muted" hidden>Под фильтр ничего не подошло.</p>
+</main>
+
+<aside id="detail" class="detail" hidden>
+  <button id="close" type="button" aria-label="Закрыть">×</button>
+  <h2 id="detail-title"></h2>
+  <div id="detail-body"></div>
+</aside>
+
+<script src="data/assets.js" onerror="this.dataset.missing='1'"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
